@@ -56,21 +56,23 @@ static QString remote_addr(const struct in_sockinfo &in)
     return QHostAddress(b).toString();
 }
 
-/* Darwin TSI_S_* states to the Linux numbering (1 = established). */
+/* Darwin TSI_S_* states (values from <sys/proc_info.h>; the macro names are
+ * inconsistent, e.g. TSI_S__CLOSE_WAIT) to the Linux numbering
+ * (1 = established). */
 static int linux_state(int s)
 {
     switch (s) {
-    case TSI_S_ESTABLISHED: return 1;
-    case TSI_S_SYN_SENT: return 2;
-    case TSI_S_SYN_RECEIVED: return 3;
-    case TSI_S__FIN_WAIT_1: return 4;
-    case TSI_S_FIN_WAIT_2: return 5;
-    case TSI_S_TIME_WAIT: return 6;
-    case TSI_S_CLOSED: return 7;
-    case TSI_S__CLOSE_WAIT: return 8;
-    case TSI_S_LAST_ACK: return 9;
-    case TSI_S_LISTEN: return 10;
-    case TSI_S_CLOSING: return 11;
+    case 4: return 1;    /* TSI_S_ESTABLISHED */
+    case 2: return 2;    /* TSI_S_SYN_SENT */
+    case 3: return 3;    /* TSI_S_SYN_RECEIVED */
+    case 6: return 4;    /* TSI_S_FIN_WAIT_1 */
+    case 9: return 5;    /* TSI_S_FIN_WAIT_2 */
+    case 10: return 6;   /* TSI_S_TIME_WAIT */
+    case 0: return 7;    /* TSI_S_CLOSED */
+    case 5: return 8;    /* TSI_S__CLOSE_WAIT */
+    case 8: return 9;    /* TSI_S_LAST_ACK */
+    case 1: return 10;   /* TSI_S_LISTEN */
+    case 7: return 11;   /* TSI_S_CLOSING */
     default: return 0;
     }
 }
