@@ -11,7 +11,8 @@
 # release and started, to catch missing dependencies.
 #
 # Packages are kept as workflow artifacts (Actions tab -> run -> Artifacts).
-# Pushing a tag such as v2.0.0 also publishes them on a GitHub release.
+# Pushing a tag such as v2.0.0 also publishes them on a GitHub release;
+# a tag with a hyphen (v2.0.0-test1) makes a pre-release instead.
 #
 # Optional repository secret IPINFO_TOKEN (Settings -> Secrets and variables
 # -> Actions): an ipinfo Lite token for the online tests. Without it those
@@ -159,4 +160,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+          # v2.0.0-test1, v2.1.0-rc1 …: marked as a pre-release, so it is
+          # not shown as the latest version.
+          prerelease: ${{ contains(github.ref_name, '-') }}
           files: dist/*
