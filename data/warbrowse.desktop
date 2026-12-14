@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=warbrowse
+GenericName=Tracker-detecting web browser
+Comment=Browse the web and see which trackers a site uses and where its connections go
+Exec=warbrowse %u
+Icon=io.github.warbrowse
+Terminal=false
+Categories=Network;WebBrowser;Security;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;

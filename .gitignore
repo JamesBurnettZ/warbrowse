@@ -1,0 +1,58 @@
+# The old GTK version, kept locally only
+legacy/
+
+# Build output and packages
+build/
+dist/
+out/
+_CPack_Packages/
+*.deb
+*.rpm
+*.exe
+*.msi
+*.dmg
+*.zip
+*.tar.gz
+*.pdb
+*.obj
+*.o
+CMakeUserPresets.json
+CMakeLists.txt.user*
+compile_commands.json
+
+# Editors and OS files
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets and local settings: never commit tokens or keys
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets.*
+config.ini
+ipinfo-cache.json
+.claude/
+
+# Measurements and exports made with warbrowse contain browsing data
+privacy-report-*.txt
+privacy-report-*.html
+privacy-report-*.pdf
+warbrowse-*.md
+trackers-*.csv

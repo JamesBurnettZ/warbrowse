@@ -1,0 +1,2 @@
+// Windows resources: the application icon (Explorer, taskbar, shortcuts).
+IDI_ICON1 ICON "warbrowse.ico"

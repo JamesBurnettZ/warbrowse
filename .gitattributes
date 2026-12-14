@@ -1,0 +1,12 @@
+# Normalise line endings in the repository; shell scripts must keep LF to
+# run on Linux and macOS, PowerShell and Inno Setup files are fine either way.
+* text=auto
+*.sh  text eol=lf
+*.yml text eol=lf
+# Files compiled into the app must be identical on every platform.
+data/** text eol=lf
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+
+*.png binary
+*.ico binary

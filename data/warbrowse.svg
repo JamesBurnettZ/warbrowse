@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- warbrowse app icon: a radar sweeping a globe, with tracker hits and their connection arcs -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a33"/>
+      <stop offset="1" stop-color="#0a1116"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="64" cy="64" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2bd98a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2bd98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="64" y1="64" x2="104" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2bd98a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2bd98a" stop-opacity="0.65"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="64" cy="64" r="44"/></clipPath>
+  </defs>
+
+  <!-- tile -->
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#bg)"/>
+  <rect x="6.5" y="6.5" width="115" height="115" rx="25.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- globe -->
+  <circle cx="64" cy="64" r="44" fill="url(#glow)"/>
+  <g fill="none" stroke="#2bd98a" stroke-opacity="0.35" stroke-width="1.5" clip-path="url(#disc)">
+    <ellipse cx="64" cy="64" rx="18" ry="44"/>
+    <ellipse cx="64" cy="64" rx="34" ry="44"/>
+    <line x1="64" y1="20" x2="64" y2="108"/>
+    <line x1="20" y1="64" x2="108" y2="64"/>
+    <path d="M24 44 Q64 36 104 44"/>
+    <path d="M24 84 Q64 92 104 84"/>
+  </g>
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#2bd98a" stroke-width="3"/>
+
+  <!-- radar sweep -->
+  <path d="M64 64 L108 64 A44 44 0 0 0 95.1 32.9 Z" fill="url(#sweep)" transform="rotate(-38 64 64)"/>
+  <line x1="64" y1="64" x2="98" y2="36" stroke="#7dffc0" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- connection arcs from home to trackers -->
+  <g fill="none" stroke="#ff4d5e" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3">
+    <path d="M64 64 Q70 40 86 40"/>
+    <path d="M64 64 Q44 56 38 44"/>
+    <path d="M64 64 Q60 84 80 90"/>
+  </g>
+
+  <!-- tracker hits -->
+  <g fill="#ff4d5e">
+    <circle cx="86" cy="40" r="5"/>
+    <circle cx="38" cy="44" r="4"/>
+    <circle cx="80" cy="90" r="4.5"/>
+  </g>
+  <g fill="none" stroke="#ff4d5e" stroke-opacity="0.45" stroke-width="1.5">
+    <circle cx="86" cy="40" r="9"/>
+    <circle cx="80" cy="90" r="8"/>
+  </g>
+
+  <!-- you -->
+  <circle cx="64" cy="64" r="5" fill="#eafff4"/>
+  <circle cx="64" cy="64" r="2" fill="#0a1116"/>
+</svg>

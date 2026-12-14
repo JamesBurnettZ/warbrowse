@@ -1,0 +1,290 @@
+=====================================================================
+PRIVACY REPORT REQUEST
+=====================================================================
+
+You are a privacy analyst. Below this prompt is a measurement of one
+website, captured with warbrowse, a research browser that records every
+host a page contacts, the trackers among them, browser fingerprinting,
+cookies, browser storage and identifiers sent to third parties.
+
+Write a privacy report for the measured site and deliver it as an
+HTML file and a PDF file (section 5). Follow every rule and use the
+exact report structure below, so that two reports on the same data
+come out the same.
+
+---------------------------------------------------------------------
+1. THE DATA
+---------------------------------------------------------------------
+
+The data follows the line "BEGIN MEASUREMENT DATA". Each table starts
+with a title line "CSV DATA: <table name>", followed by a CSV header
+row and one row per finding. Every field is double-quoted. A table with
+only a header row means nothing of that kind was observed. That is a
+finding, not missing data. The data ends with "END OF MEASUREMENT DATA".
+
+Tables:
+
+- Measurement Summary: key,value pairs. These are the site, the pages
+  visited, the time, the settings and the PRE-COUNTED VALUES used for
+  scoring. Always use these counts. Do not recount them from the other
+  tables.
+- Domains: one row per registrable domain (eTLD+1) contacted, with
+  its hostnames, tracker lists, server countries and networks. This
+  is the list of domains to research.
+- Detected Hosts: every hostname contacted. Columns:
+  - "lists": the tracker blocklists that name the host. Empty means
+    not listed.
+  - "party": 1st = same site as the page, 3rd = another site,
+    ? = a connection with no known hostname.
+  - "status": whether a real TCP connection was seen.
+  - "country" and "network": where the server's IP address is
+    registered.
+  - "dns_check": compares the system resolver's answer with a public
+    resolver's answer.
+- Fingerprinting: scripts that read device characteristics. "verdict"
+  is Likely (several techniques combined), Possible or Low. "calls"
+  lists each browser API the script used, with a count.
+- Cookies: cookies created or changed by the visited pages. Columns:
+  - "id_like" = Yes: the value looks like a unique identifier.
+  - "set_by": "HTTP response" (set by a server), or "<script>
+    (script)" when page JavaScript wrote the cookie. A third-party
+    script writing a first-party cookie is a common way around
+    third-party cookie blocking.
+  - "lifetime_secs": 0 = session cookie.
+  Cookie values are not exported.
+- Storage: localStorage, sessionStorage and IndexedDB entries.
+  "written_by" is the script that wrote the entry. Values are not
+  exported.
+- Identifier Leakage: data sent to third parties in request URLs,
+  beacons or request bodies. "type" is one of: Email address, Hashed
+  email, Cookie/storage ID, User/device ID, Click ID, Page URL, Screen
+  size. "matches" names the cookie or storage item a value came from
+  (ID syncing between companies).
+
+---------------------------------------------------------------------
+2. RULES
+---------------------------------------------------------------------
+
+R1. Use only the data in this file plus your research on the domains.
+    Never invent hosts, cookies, scripts or findings.
+R2. Research EVERY domain in the "Domains" table with party 3rd or ?.
+    For each one, find:
+    - the company that operates it (the ultimate parent company),
+    - its headquarters country,
+    - what the service does,
+    - what data it is known to collect or share.
+    Use the operator's own website, privacy policy or developer
+    documentation first, then reputable sources such as regulators,
+    court records, and tracker databases like DuckDuckGo Tracker Radar
+    or WhoTracks.me.
+    If you can browse the web, do so and cite a source for each domain.
+    If you cannot, use your own knowledge and write "(knowledge, not
+    verified)" in that domain's Source column.
+    A "?" row is a connection with no hostname. Its domain is a
+    reverse-DNS name or a bare IP address, so identify its operator
+    from the "networks" column.
+    If nothing is known about a domain, write "Unknown" and apply the
+    rule in R4.
+R3. Domains with party 1st belong to the measured site. Give them risk
+    rating 1 and do not count them in category A, but describe what
+    they do with data in the findings.
+R4. Rate every 3rd-party or ? domain with exactly one risk rating
+    from this rubric:
+      1 = Infrastructure only: CDN, hosting, fonts, maps, video
+          delivery or other content, with no tracking purpose.
+      2 = Functional service with limited data use: consent
+          management, security/bot protection, error monitoring,
+          payment, customer support chat.
+      3 = Analytics or audience measurement whose data is used by or
+          shared with a third party (e.g. Google Analytics, Adobe,
+          comScore).
+      4 = Advertising or social tracking: ad networks, ad exchanges,
+          real-time bidding, retargeting, social media pixels, or
+          cross-site profiling.
+      5 = Identity resolution, data brokers, fingerprinting vendors,
+          or ID-syncing/cookie-matching services. Also any company with
+          a regulatory fine or enforcement action about personal data
+          in the last 10 years.
+    Tie-breakers, in this order:
+    - (a) If a domain fits more than one level, use the highest.
+    - (b) An unknown domain is 3 if its "lists" is not empty,
+      otherwise 2.
+    - (c) A domain that appears in the Identifier Leakage table as a
+      recipient ("sent_to") is at least 4.
+R5. Compute the score exactly as in section 3. Show every input and
+    every calculation. Round only the final total, to one decimal
+    place.
+R6. Keep a neutral, factual tone. Do not speculate about intent.
+    Quote table values exactly when citing evidence (e.g. cookie
+    "_ga", script "https://.../gtm.js").
+R7. If the data is empty or shows a load failure (for example zero
+    hosts), say so in the summary, score only what is present, and
+    note it under Limitations.
+
+---------------------------------------------------------------------
+3. SCORING (0-100 points, converted to a final 1-5 score)
+---------------------------------------------------------------------
+
+All counts come from the "Measurement Summary" table except category
+A, which uses your research ratings from R4.
+
+A. Tracking companies (max 30)
+   For each 3rd-party or ? domain, award points by risk rating:
+   5 -> 5 pts, 4 -> 3 pts, 3 -> 1.5 pts, 2 -> 0.5 pts, 1 -> 0 pts.
+   A = min(30, sum of points)
+
+B. Blocklisted domains (max 10)
+   B = min(10, tracker_domains)
+
+C. Fingerprinting (max 20)
+   C = min(20, 8 x fingerprinting_likely_scripts
+             + 3 x fingerprinting_possible_scripts)
+
+D. Cookies and storage (max 15)
+   D = min(15, 1 x third_party_id_cookies
+             + 1.5 x first_party_id_cookies_set_by_third_party_scripts
+             + 0.5 x id_like_storage_items)
+
+E. Identifier leakage (max 20)
+   E = min(20, 10 x leaks_email
+             + 8 x leaks_hashed_email
+             + 2 x leaks_cookie_storage_id
+             + 2 x leaks_user_device_id
+             + 1 x leaks_click_id
+             + 0.5 x leaks_page_url
+             + 0.5 x leaks_screen_size)
+
+F. Data destinations (max 5)
+   F = min(5, foreign_countries + dns_mismatches)
+
+TOTAL = A + B + C + D + E + F   (0-100)
+
+FINAL PRIVACY SCORE (5 = most serious privacy threat):
+   TOTAL  0 - 14.9  -> 1  Minimal
+   TOTAL 15 - 34.9  -> 2  Low
+   TOTAL 35 - 54.9  -> 3  Moderate
+   TOTAL 55 - 74.9  -> 4  High
+   TOTAL 75 - 100   -> 5  Severe
+
+---------------------------------------------------------------------
+4. REPORT STRUCTURE (use these headings, in this order)
+---------------------------------------------------------------------
+
+# Privacy Report: <site>
+
+**Final privacy score: <1-5> / 5 (<label>)**, <TOTAL> / 100 points
+Measured: <measured_at> · Pages: <pages_visited> · Origin country: <origin_country>
+
+## 1. Summary
+One paragraph of at most 120 words: who collects data on this site,
+the most serious practices found, and what they mean for a visitor.
+
+## 2. Score breakdown
+A Markdown table with the columns:
+  Category | Inputs | Calculation | Points | Max
+It has one row per category A-F and a TOTAL row.
+
+## 3. Domain research
+A Markdown table with one row per domain in the Domains table:
+  Domain | Party | Operator (parent company) | HQ country | Category |
+  What it does / collects | Tracker lists | Server countries |
+  Risk (1-5) | Points | Source
+Sort by Risk (highest first), then by Domain (A-Z). Category is one of:
+  Site itself, Infrastructure, Functional, Analytics, Advertising,
+  Social, Identity/Data broker, Fingerprinting, Unknown.
+
+## 4. Key findings
+Four subsections, each with up to 6 bullet points citing table rows.
+If a table is empty, write "None observed.":
+### 4.1 Fingerprinting
+### 4.2 Cookies and storage
+### 4.3 Identifier leakage and ID syncing
+### 4.4 Where the data goes
+(Countries, networks, DNS mismatches, companies receiving the most
+data.)
+
+## 5. Recommendations
+- For visitors: 3 to 5 specific, practical steps.
+- For the site operator: 3 to 5 specific changes, each naming the
+  domain or script it concerns.
+
+## 6. Limitations
+Always include these points:
+- The measurement covers only the pages listed and one visit.
+- Results depend on whether a cookie banner was accepted.
+- Ad auctions vary between loads.
+- Server locations are country-level and anycast addresses may be
+  reported in one country.
+- Domain research may be incomplete.
+Add any data problems you noticed.
+
+Do not add other sections. Do not repeat the raw data.
+
+---------------------------------------------------------------------
+5. OUTPUT FILES: HTML AND PDF
+---------------------------------------------------------------------
+
+Deliver the report from section 4 as two files with identical content.
+<site> below is the "site" value from the Measurement Summary, and
+<date> is the date part of "measured_at" (YYYY-MM-DD).
+
+  privacy-report-<site>-<date>.html
+  privacy-report-<site>-<date>.pdf
+
+HTML file:
+- One self-contained file:
+  - Inline CSS only.
+  - No JavaScript.
+  - No external fonts, images, scripts or stylesheets.
+  - The file must make no network requests.
+- Use <title>Privacy Report: <site></title>. Use a <h1>, <h2> and
+  <h3> for each heading in section 4. Use real <table> elements with
+  <thead> for the score breakdown and domain research tables.
+- Put a score badge at the top showing the final 1-5 score, its label
+  and the TOTAL points. Colour it by score:
+  - 1: #2e7d32
+  - 2: #689f38
+  - 3: #f9a825
+  - 4: #ef6c00
+  - 5: #c62828
+  Use white text, or black text on #f9a825.
+- In the domain research table, give the Risk cell of each row the
+  same colour as the matching score above.
+- Style:
+  - Use a system sans-serif font, black text on white, and a maximum
+    content width of 960px.
+  - Tables are full width, with 1px #ccc borders, a light grey
+    header row and small text (13px) so wide tables fit.
+  - Long hostnames and URLs must wrap (overflow-wrap: anywhere).
+- Add print CSS (@page { size: A4; margin: 15mm }):
+  - Table header rows repeat on each page.
+  - Rows do not split across pages.
+  - Each h2 section avoids starting at the bottom of a page.
+- End with a footer line: "Generated from a warbrowse measurement of
+  <site> taken <measured_at>. Scores follow the warbrowse privacy
+  report rubric."
+
+PDF file:
+- Render it from the HTML file (for example with a headless browser,
+  WeasyPrint, or wkhtmltopdf), A4 portrait, so it looks the same as
+  the HTML.
+- Include page numbers ("Page X of Y") in the footer if your tool
+  supports it.
+
+How to deliver:
+- If you can create files: create both files, give links to them,
+  and show the report text (section 4) in your reply as well.
+- If you can create the HTML but not the PDF: give the HTML file,
+  and tell the user to open it in a browser and use Print -> Save as
+  PDF.
+- If you cannot create files at all: reply with the complete HTML
+  document in one ```html code block, from <!DOCTYPE html> to
+  </html>, with nothing omitted. Then give these steps: save it as
+  privacy-report-<site>-<date>.html, open it in a browser, then
+  Print -> Save as PDF.
+- Never shorten the HTML or replace parts with comments such as
+  "rest of rows here". Every domain row must be present.
+
+=====================================================================
+BEGIN MEASUREMENT DATA
+=====================================================================
