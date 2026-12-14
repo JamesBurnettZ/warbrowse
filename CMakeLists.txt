@@ -7,7 +7,7 @@
 # Windows: run from an "x64 Native Tools" prompt (MSVC is required by
 # QtWebEngine) or use scripts/build-windows.ps1. See README.md.
 cmake_minimum_required(VERSION 3.21)
-project(warbrowse VERSION 2.0.0 LANGUAGES CXX)
+project(warbrowse VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

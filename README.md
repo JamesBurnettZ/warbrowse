@@ -314,7 +314,7 @@ QT_ROOT_DIR=~/Qt/6.10.3/macos bash scripts/build-unix.sh --test
 | macos | macOS 14 (Apple Silicon), Qt 6.10.3 | `.dmg` |
 
 The packages appear under **Artifacts** on each workflow run. Pushing a
-tag such as `v2.0.0` publishes them on a GitHub release. To also run the
+tag such as `v0.2.0` publishes them on a GitHub release. To also run the
 online integration tests, start the workflow by hand (**Actions → build →
 Run workflow**, tick *integration*). Add an `IPINFO_TOKEN` repository
 secret to include geolocation in them.

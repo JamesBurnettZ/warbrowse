@@ -2,7 +2,7 @@
 ;
 ; Built by scripts/build-windows.ps1 after windeployqt has filled the
 ; package folder:
-;   iscc /DAppVersion=2.0.0 /DSourceDir=<package folder> installer\warbrowse.iss
+;   iscc /DAppVersion=0.2.0 /DSourceDir=<package folder> installer\warbrowse.iss
 ;
 ; Installs for the current user without administrator rights by default;
 ; the first page offers "Install for all users" (needs administrator).
