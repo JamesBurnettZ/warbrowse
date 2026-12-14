@@ -9,7 +9,7 @@ set -euo pipefail
 
 WHAT=${1:-build}
 . /etc/os-release
-FAMILY="$ID $ID_LIKE"
+FAMILY="$ID ${ID_LIKE:-}"   # Debian and Fedora do not set ID_LIKE
 
 case "$FAMILY" in
 *debian* | *ubuntu*)

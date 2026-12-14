@@ -311,7 +311,7 @@ QT_ROOT_DIR=~/Qt/6.10.3/macos bash scripts/build-unix.sh --test
 | windows | Windows Server 2022, Qt 6.10.3 | `setup.exe` installer and portable zip |
 | linux (debian-13, ubuntu-26.04, ubuntu-26.10, fedora-45) | a container of each release, with that release's own Qt | `.deb` / `.rpm` |
 | install test | a fresh container of each release | installs the package and starts the browser |
-| macos | macOS 14 (Apple Silicon), Qt 6.10.3 | `.dmg` |
+| macos | latest macOS (Apple Silicon), Qt 6.10.3 | `.dmg` |
 
 The packages appear under **Artifacts** on each workflow run. Pushing a
 tag such as `v0.2.0` publishes them on a GitHub release. To also run the

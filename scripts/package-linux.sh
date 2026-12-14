@@ -17,7 +17,7 @@ TEST=0
 [ "${1:-}" = "--test" ] && TEST=1
 
 . /etc/os-release
-case "$ID $ID_LIKE" in
+case "$ID ${ID_LIKE:-}" in   # Debian and Fedora do not set ID_LIKE
 *debian* | *ubuntu*) GEN=DEB ;;
 *fedora*) GEN=RPM ;;
 *) echo "package-linux.sh: unsupported distribution '$ID'" >&2; exit 1 ;;
